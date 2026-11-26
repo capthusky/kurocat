@@ -756,7 +756,7 @@ export class KuroCatEngine3D {
   private lastCamKey = '';
   private elapsed = 0;
   private lastInput = 0;
-  public keyRestSec = 3; // desk-buddy: seconds paw stays on keyboard after last press
+  public keyRestSec = 0.52; // desk-buddy: seconds paw stays on keyboard after last press
   public mouseHoldSec = 3; // desk-buddy: seconds paw stays on mouse after last move
   private lastKey = -100;
   private lastMouse = -100;
