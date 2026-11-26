@@ -3183,7 +3183,8 @@ pub fn run() {
             let http_handle = handle.clone();
             let agent_handle = handle.clone();
             let mcp_port = if s.mcp_port == 0 { 27420 } else { s.mcp_port };
-            mcp::start_http_mcp_server(
+            // desk-buddy: ponytail: listener only bound when MCP enabled at launch; enabling later needs restart.
+            if s.mcp_enabled { mcp::start_http_mcp_server(
                 mcp_port,
                 mcp_for_setup,
                 move || {
@@ -3195,7 +3196,7 @@ pub fn run() {
                         obs::broadcast_raw("agentEvent", &raw);
                     }
                 },
-            );
+            ); }
 
             // Forward settings / cats / privacy broadcasts to OBS SSE clients (1ns no-op when OBS is off)
             handle.listen("kuro-settings", |ev| {
