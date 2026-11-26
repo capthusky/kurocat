@@ -993,7 +993,7 @@ fn execute_tool(
                 s.click_through_locked = b;
             }
             if let Some(b) = args.get("privacyPasswordGuard").and_then(|v| v.as_bool()) {
-                s.privacy_password_guard = b;
+                let _ = b; // desk-buddy: not remotely changeable
             }
             if let Some(cap) = args.get("fpsCap").and_then(|v| v.as_u64()) {
                 s.fps_cap = crate::config::normalize_fps_cap(cap as u16);
@@ -1002,23 +1002,16 @@ fn execute_tool(
                 s.language = crate::config::normalize_language(lang);
             }
             if let Some(b) = args.get("obsEnabled").and_then(|v| v.as_bool()) {
-                s.obs_enabled = b;
-                if !b {
-                    s.obs_hide_pet = false;
-                }
+                let _ = b; // desk-buddy: not remotely changeable
             }
             if let Some(port) = args.get("obsPort").and_then(|v| v.as_u64()) {
-                if (1024..=65535).contains(&port) {
-                    s.obs_port = port as u16;
-                }
+                let _ = port; // desk-buddy: not remotely changeable
             }
             if let Some(b) = args.get("obsHidePet").and_then(|v| v.as_bool()) {
-                s.obs_hide_pet = s.obs_enabled && b;
+                let _ = b; // desk-buddy: not remotely changeable
             }
             if let Some(b) = args.get("autostart").and_then(|v| v.as_bool()) {
-                if set_windows_autostart(b).is_ok() {
-                    s.autostart = b;
-                }
+                let _ = b; // desk-buddy: autostart not remotely changeable
             }
             save_settings(&s);
             on_change();
@@ -1216,7 +1209,7 @@ fn write_http_response_with_headers(
     body: &str,
 ) {
     let resp = format!(
-        "HTTP/1.1 {}\r\nContent-Type: {}\r\nContent-Length: {}\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, POST, DELETE, OPTIONS\r\nAccess-Control-Allow-Headers: Content-Type, Accept, Mcp-Session-Id\r\n{}Connection: close\r\n\r\n{}",
+        "HTTP/1.1 {}\r\nContent-Type: {}\r\nContent-Length: {}\r\n{}Connection: close\r\n\r\n{}",
         status,
         content_type,
         body.as_bytes().len(),
@@ -1308,6 +1301,7 @@ fn handle_http_conn(
 
     let mut content_length: usize = 0;
     let mut is_chunked = false;
+    let mut bad_origin = false;
     loop {
         let mut header = String::new();
         if reader.read_line(&mut header).is_err() {
@@ -1318,6 +1312,16 @@ fn handle_http_conn(
             break;
         }
         if let Some((k, v)) = trimmed.split_once(':') {
+            // desk-buddy: reject browser-origin and non-loopback Host (CSRF / DNS rebinding)
+            if k.eq_ignore_ascii_case("origin") {
+                bad_origin = true;
+            } else if k.eq_ignore_ascii_case("host") {
+                let h = v.trim().to_ascii_lowercase();
+                let name = h.rsplit_once(':').map(|x| x.0).unwrap_or(&h);
+                if name != "127.0.0.1" && name != "localhost" && name != "[::1]" {
+                    bad_origin = true;
+                }
+            }
             if k.eq_ignore_ascii_case("content-length") {
                 content_length = v.trim().parse().unwrap_or(0);
             } else if k.eq_ignore_ascii_case("transfer-encoding")
@@ -1328,6 +1332,10 @@ fn handle_http_conn(
         }
     }
 
+    if bad_origin {
+        write_http_response(&mut stream, "403 Forbidden", "text/plain", "forbidden");
+        return;
+    }
     if method == "OPTIONS" {
         write_http_response(&mut stream, "204 No Content", "text/plain", "");
         return;

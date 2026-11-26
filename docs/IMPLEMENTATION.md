@@ -10,3 +10,8 @@ Not done: Rust toolchain, runtime verification, privacy audit, updater/MCP disab
 - MCP server default off (`config.rs`); OBS already off. Both bind 127.0.0.1 only.
 - Identity: productName/identifier `Desk Buddy` / `com.deskbuddy.pet`, data dir `%APPDATA%\desk-buddy`, autostart value `DeskBuddy`. Binary name still `KuroCat` (internal references). Original icon unchanged.
 - Not done: settings UI for mouse travel/hold, original skin art, tests, build, installer (Rust not installed).
+
+## MCP hardening (enabled by default in this build)
+- Listener 127.0.0.1:27420 only. Requests with any `Origin` header or non-loopback `Host` get 403 (blocks websites and DNS rebinding). CORS headers removed.
+- `update_settings` over MCP can no longer change autostart, OBS enable/port/hide, or the password guard.
+- Still exposed to local processes: skin edit/delete, agent status, trigger_action, other settings. Any local program can call it; no auth token.
