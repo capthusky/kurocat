@@ -704,7 +704,7 @@ export class KuroCatEngine {
   private mouseOffsetX = 0;
   private mouseOffsetY = 0;
   public mouseTravelScale = 1.5;
-  public mouseHoldMs = 3000;
+  public mouseHoldMs = 6000;
   private mouseTargetOffsetX = 0;
   private mouseTargetOffsetY = 0;
   private mouseLeftDown = false;
@@ -2468,7 +2468,7 @@ export class KuroCatEngine {
     paw.curlWeight += (wantCurl - paw.curlWeight) * blendRate;
 
     // Unconditionally stable, framerate-independent tracking (ZERO Euler spring overshoot at any FPS!)
-    const followRate = paw.mode === 'poke' ? 42 : paw.mode === 'mouse' ? 32 : 22;
+    const followRate = paw.mode === 'poke' ? 42 : paw.mode === 'mouse' ? 32 : paw.mode === 'idle' ? 7 : 22; // desk-buddy: slow retract to body
     const follow = 1 - Math.exp(-followRate * dt);
     paw.pos.x += (paw.target.x - paw.pos.x) * follow;
     paw.pos.y += (paw.target.y - paw.pos.y) * follow;
