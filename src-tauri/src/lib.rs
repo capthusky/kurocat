@@ -1273,21 +1273,17 @@ fn get_cached_update_info() -> Option<updater::UpdateInfo> {
 
 #[tauri::command]
 async fn check_for_update() -> Result<updater::UpdateInfo, String> {
-    tauri::async_runtime::spawn_blocking(updater::check_latest_update)
-        .await
-        .map_err(|e| format!("检查更新任务异常: {}", e))?
+    Err("updates disabled in Desk Buddy build".to_string())
 }
 
 #[tauri::command]
 async fn install_update(app: AppHandle, info: updater::UpdateInfo) -> Result<(), String> {
-    tauri::async_runtime::spawn_blocking(move || updater::perform_update_install(&app, info))
-        .await
-        .map_err(|e| format!("安装更新任务异常: {}", e))?
+    let _ = (app, info);
+    Err("updates disabled in Desk Buddy build".to_string())
 }
 
 #[tauri::command]
-fn open_release_page(url: String) {
-    updater::open_url_in_browser(&url);
+fn open_release_page(_url: String) {
 }
 
 #[tauri::command]
