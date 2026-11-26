@@ -756,6 +756,8 @@ export class KuroCatEngine3D {
   private lastCamKey = '';
   private elapsed = 0;
   private lastInput = 0;
+  public keyRestSec = 3; // desk-buddy: seconds paw stays on keyboard after last press
+  public mouseHoldSec = 3; // desk-buddy: seconds paw stays on mouse after last move
   private lastKey = -100;
   private lastMouse = -100;
   private lastMouseNX = 0.5;
@@ -2353,7 +2355,7 @@ export class KuroCatEngine3D {
     return (
       !this.privacyMode &&
       !this.asleep &&
-      (this.leftMouseDown || this.rightMouseDown || this.elapsed - this.lastMouse < 1.35)
+      (this.leftMouseDown || this.rightMouseDown || this.elapsed - this.lastMouse < this.mouseHoldSec)
     );
   }
 
@@ -2824,7 +2826,7 @@ export class KuroCatEngine3D {
     // 9) Sleek Unified KuroCat Arms + Cozy Tucked Idle Belly Paws!
     const updatePaw = (paw: PawTrack3D, isLeft: boolean) => {
       const activeForMouse = isLeft && mousing;
-      const activeForKey = Boolean(paw.keyId && (paw.down || t - paw.t0 < 0.52)) && !this.asleep && !this.privacyMode;
+      const activeForKey = Boolean(paw.keyId && (paw.down || t - paw.t0 < this.keyRestSec)) && !this.asleep && !this.privacyMode;
       const wantTuck = !activeForMouse && !activeForKey ? 1 : 0;
       paw.tuckWeight += (wantTuck - paw.tuckWeight) * approach(wantTuck ? 6.5 : 22, dt);
 
