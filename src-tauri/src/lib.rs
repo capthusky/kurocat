@@ -640,6 +640,8 @@ fn update_settings(app: AppHandle, state: State<'_, AppState>, mut patch: AppSet
     patch.collar_color = config::normalize_collar_color(&patch.collar_color);
     patch.headphone_mode = config::normalize_headphone_mode(&patch.headphone_mode);
     patch.fps_cap = config::normalize_fps_cap(patch.fps_cap);
+    patch.mouse_hold_sec = config::clamp_f32(patch.mouse_hold_sec, 0.5, 6.0);
+    patch.mouse_travel = config::clamp_f32(patch.mouse_travel, 0.5, 3.0);
     patch.language = config::normalize_language(&patch.language);
 
     let (prev_autostart, prev_scale, prev_layout, prev_obs_hide, prev_language) = {

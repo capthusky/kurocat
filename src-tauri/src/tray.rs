@@ -264,25 +264,18 @@ fn build_tray_menu(
     let fps_menu = Submenu::with_items(app, t(lang, "tray.fps_menu"), true, &[&fps_60, &fps_30])?;
 
     let lang_auto = CheckMenuItem::with_id(app, "lang_auto", t(lang, "tray.lang_auto"), true, initial.language == "auto", None::<&str>)?;
-    let lang_sep = PredefinedMenuItem::separator(app)?;
-    let lang_zh_cn = CheckMenuItem::with_id(app, "lang_zh-CN", "简体中文", true, initial.language == "zh-CN", None::<&str>)?;
-    let lang_zh_tw = CheckMenuItem::with_id(app, "lang_zh-TW", "繁體中文", true, initial.language == "zh-TW", None::<&str>)?;
+    let _lang_sep = PredefinedMenuItem::separator(app)?;
+    let lang_zh_cn = CheckMenuItem::with_id(app, "lang_zh-CN", "Chinese (disabled)", true, initial.language == "zh-CN", None::<&str>)?;
+    let lang_zh_tw = CheckMenuItem::with_id(app, "lang_zh-TW", "Chinese TW (disabled)", true, initial.language == "zh-TW", None::<&str>)?;
     let lang_en_us = CheckMenuItem::with_id(app, "lang_en-US", "English", true, initial.language == "en-US", None::<&str>)?;
-    let lang_ja_jp = CheckMenuItem::with_id(app, "lang_ja-JP", "日本語", true, initial.language == "ja-JP", None::<&str>)?;
+    let lang_ja_jp = CheckMenuItem::with_id(app, "lang_ja-JP", "Japanese (disabled)", true, initial.language == "ja-JP", None::<&str>)?;
     let lang_ko_kr = CheckMenuItem::with_id(app, "lang_ko-KR", "한국어", true, initial.language == "ko-KR", None::<&str>)?;
     let lang_menu = Submenu::with_items(
         app,
         t(lang, "tray.lang_menu"),
         true,
-        &[
-            &lang_auto,
-            &lang_sep,
-            &lang_zh_cn,
-            &lang_zh_tw,
-            &lang_en_us,
-            &lang_ja_jp,
-            &lang_ko_kr,
-        ],
+        // desk-buddy: English only; other language items are built but not shown
+        &[&lang_en_us],
     )?;
 
     let reset_pos = MenuItem::with_id(app, "reset_pos", t(lang, "tray.reset_pos"), true, None::<&str>)?;

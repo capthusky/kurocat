@@ -275,7 +275,7 @@ export function resolveCustomSkin(raw: CatSkinConfig): ResolvedSkin {
 export const DEFAULT_BUILTIN_CATS: CatSkinConfig[] = [
   {
     id: 'black',
-    name: '小黑猫',
+    name: 'Black cat',
     emoji: '🐈‍⬛',
     builtin: true,
     furColor: '#141314',
@@ -285,7 +285,7 @@ export const DEFAULT_BUILTIN_CATS: CatSkinConfig[] = [
   },
   {
     id: 'ragdoll',
-    name: '布偶猫',
+    name: 'Ragdoll',
     emoji: '🐱',
     builtin: true,
     furColor: '#fbf9f3',
@@ -295,7 +295,7 @@ export const DEFAULT_BUILTIN_CATS: CatSkinConfig[] = [
   },
   {
     id: 'dafeiyu',
-    name: '大肥鱼',
+    name: 'Fat fish',
     emoji: '🐳',
     builtin: true,
     furColor: '#2957a4',

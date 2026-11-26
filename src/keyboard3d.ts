@@ -444,7 +444,7 @@ function makePrivacyTexture(): THREE.CanvasTexture {
   pg.fillStyle = '#fbcfe8';
   pg.textAlign = 'center';
   pg.textBaseline = 'middle';
-  pg.fillText('🔒 密码防偷窥 · 已隐藏按键', 256, 80);
+  pg.fillText('🔒 Password: keys hidden', 256, 80);
   const pTex = new THREE.CanvasTexture(pCanvas);
   pTex.colorSpace = THREE.SRGBColorSpace;
   miscTextureCache.set('privacy:shield', pTex);

@@ -181,7 +181,7 @@ pub fn builtin_cats() -> Vec<CatSkinConfig> {
     vec![
         CatSkinConfig {
             id: "black".to_string(),
-            name: "小黑猫".to_string(),
+            name: "Black cat".to_string(),
             emoji: Some("🐈‍⬛".to_string()),
             builtin: true,
             fur_color: "#141314".to_string(),
@@ -231,7 +231,7 @@ pub fn builtin_cats() -> Vec<CatSkinConfig> {
         },
         CatSkinConfig {
             id: "ragdoll".to_string(),
-            name: "布偶猫".to_string(),
+            name: "Ragdoll".to_string(),
             emoji: Some("🐱".to_string()),
             builtin: true,
             fur_color: "#fbf9f3".to_string(),
@@ -281,7 +281,7 @@ pub fn builtin_cats() -> Vec<CatSkinConfig> {
         },
         CatSkinConfig {
             id: "orange-tabby".to_string(),
-            name: "大橘猫".to_string(),
+            name: "Orange tabby".to_string(),
             emoji: Some("🍊".to_string()),
             builtin: true,
             fur_color: "#f2a452".to_string(),
@@ -331,7 +331,7 @@ pub fn builtin_cats() -> Vec<CatSkinConfig> {
         },
         CatSkinConfig {
             id: "calico".to_string(),
-            name: "三花猫".to_string(),
+            name: "Calico".to_string(),
             emoji: Some("🌸".to_string()),
             builtin: true,
             fur_color: "#fcfaf5".to_string(),
@@ -381,7 +381,7 @@ pub fn builtin_cats() -> Vec<CatSkinConfig> {
         },
         CatSkinConfig {
             id: "tuxedo".to_string(),
-            name: "奶牛猫".to_string(),
+            name: "Tuxedo".to_string(),
             emoji: Some("🐄".to_string()),
             builtin: true,
             fur_color: "#1d1f24".to_string(),
@@ -431,7 +431,7 @@ pub fn builtin_cats() -> Vec<CatSkinConfig> {
         },
         CatSkinConfig {
             id: "siamese".to_string(),
-            name: "暹罗猫".to_string(),
+            name: "Siamese".to_string(),
             emoji: Some("🤎".to_string()),
             builtin: true,
             fur_color: "#f3eadb".to_string(),
@@ -481,7 +481,7 @@ pub fn builtin_cats() -> Vec<CatSkinConfig> {
         },
         CatSkinConfig {
             id: "dafeiyu".to_string(),
-            name: "大肥鱼".to_string(),
+            name: "Fat fish".to_string(),
             emoji: Some("🐳".to_string()),
             builtin: true,
             fur_color: "#2957a4".to_string(),
@@ -844,7 +844,7 @@ pub fn cat_schema_guide() -> serde_json::Value {
         "examples": {
             "bengalTiger": {
                 "id": "bengal-tiger",
-                "name": "霸气小老虎",
+                "name": "Tiger",
                 "emoji": "🐯",
                 "pattern": "tabby",
                 "faceShape": "wide",
@@ -881,7 +881,7 @@ pub fn cat_schema_guide() -> serde_json::Value {
             },
             "tibetanFox": {
                 "id": "tibetan-fox",
-                "name": "淡定藏狐",
+                "name": "Tibetan fox",
                 "emoji": "🦊",
                 "pattern": "solid",
                 "faceShape": "square",
@@ -919,7 +919,7 @@ pub fn cat_schema_guide() -> serde_json::Value {
             },
             "myCalico": {
                 "id": "my-calico",
-                "name": "定制三花",
+                "name": "Custom calico",
                 "emoji": "🌸",
                 "pattern": "calico",
                 "furColor": "#fcfaf5",

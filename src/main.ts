@@ -57,6 +57,8 @@ interface AppSettings {
   headphoneMode?: HeadphoneMode;
   fpsCap?: number;
   language?: string;
+  mouseHoldSec?: number;
+  mouseTravel?: number;
 }
 
 type InputEvent =
@@ -345,6 +347,7 @@ function syncEngine3DState(): void {
   engine3d.setTailKeyConfig(tailMode, tailIds);
   engine3d.setPrivacyMode(privacyActive);
   engine3d.setFpsCap(settings.fpsCap === 30 ? 30 : 0);
+  engine3d.mouseHoldSec = settings.mouseHoldSec ?? 3;
   engine3d.resize();
 }
 
@@ -576,6 +579,8 @@ function syncMenuUI(): void {
   engine.setKeyboardConfig(kbLayout, kbOrient);
   engine.setTailKeyConfig(tailMode, tailIds);
   engine.setFpsCap(fpsCapNum);
+  engine.mouseHoldMs = (settings.mouseHoldSec ?? 3) * 1000;
+  engine.mouseTravelScale = settings.mouseTravel ?? 1.5;
   engine3d?.setFpsCap(fpsCapNum);
   if (!sliderDragging) {
     engine.setRenderScale(settings.scale);
@@ -667,7 +672,7 @@ async function openTailPicker(): Promise<void> {
     syncMenuUI();
     requestAnimationFrame(() => syncWin7OverlayFn?.(true));
   } catch (error) {
-    console.error('加载自定义尾巴按键失败', error);
+    console.error('Failed to load custom tail keys', error);
   } finally {
     tailPickerLoading = false;
   }
@@ -742,8 +747,8 @@ async function confirmTailPicker(): Promise<void> {
       keyIds: [...tailPickerSelection],
     });
   } catch (error) {
-    console.error('保存自定义尾巴按键失败', error);
-    tailPickerStatusOverride = '保存失败，请重试';
+    console.error('Failed to save custom tail keys', error);
+    tailPickerStatusOverride = 'Save failed, try again';
     syncTailPickerSelection();
     return;
   } finally {
@@ -1007,14 +1012,14 @@ async function triggerInstallUpdate(): Promise<void> {
   if (updateBusy || !latestUpdateInfo || !latestUpdateInfo.hasUpdate) return;
   updateBusy = true;
   closeContextMenu();
-  showUpdateToast(`⏳ 正在下载 v${latestUpdateInfo.latestVersion}...`, { busy: true });
-  setUpdateHint('下载中...', 'ready');
+  showUpdateToast(`⏳ Downloading v${latestUpdateInfo.latestVersion}...`, { busy: true });
+  setUpdateHint('Downloading...', 'ready');
   try {
     await invoke('install_update', { info: latestUpdateInfo });
   } catch (err) {
     updateBusy = false;
     const msg = typeof err === 'string' ? err : String(err);
-    setUpdateHint('更新失败', 'error');
+    setUpdateHint('Update failed', 'error');
     showUpdateToast(`⚠ ${msg}`, { showOpen: true, autoHideMs: 6500 });
   }
 }

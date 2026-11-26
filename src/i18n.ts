@@ -53,6 +53,10 @@ function isSimplifiedChinese(normalized: string): boolean {
 }
 
 export function resolveLocaleTag(raw?: string | null): ShippedLocale {
+  // desk-buddy: English only
+  void raw;
+  return 'en-US';
+  // eslint-disable-next-line no-unreachable
   const clean = (raw || '').trim().split('.')[0].split('@')[0];
   if (!clean) return 'en-US';
   const normalized = clean.replace(/_/g, '-').toLowerCase();

@@ -80,6 +80,18 @@ pub fn normalize_fps_cap(raw: u16) -> u16 {
     }
 }
 
+pub fn default_mouse_hold_sec() -> f32 {
+    3.0
+}
+
+pub fn default_mouse_travel() -> f32 {
+    1.5
+}
+
+pub fn clamp_f32(v: f32, lo: f32, hi: f32) -> f32 {
+    if v.is_finite() { v.clamp(lo, hi) } else { lo }
+}
+
 pub fn default_language() -> String {
     "auto".to_string()
 }
@@ -207,6 +219,10 @@ pub struct AppSettings {
     pub fps_cap: u16,
     #[serde(default = "default_language")]
     pub language: String,
+    #[serde(default = "default_mouse_hold_sec")]
+    pub mouse_hold_sec: f32,
+    #[serde(default = "default_mouse_travel")]
+    pub mouse_travel: f32,
 }
 
 impl Default for AppSettings {
@@ -240,6 +256,8 @@ impl Default for AppSettings {
             headphone_mode: default_headphone_mode(),
             fps_cap: default_fps_cap(),
             language: default_language(),
+            mouse_hold_sec: default_mouse_hold_sec(),
+            mouse_travel: default_mouse_travel(),
         }
     }
 }
@@ -285,6 +303,8 @@ pub fn load_settings() -> AppSettings {
             parsed.collar_color = normalize_collar_color(&parsed.collar_color);
             parsed.headphone_mode = normalize_headphone_mode(&parsed.headphone_mode);
             parsed.fps_cap = normalize_fps_cap(parsed.fps_cap);
+        parsed.mouse_hold_sec = clamp_f32(parsed.mouse_hold_sec, 0.5, 6.0);
+        parsed.mouse_travel = clamp_f32(parsed.mouse_travel, 0.5, 3.0);
             parsed.language = normalize_language(&parsed.language);
             return parsed;
         }

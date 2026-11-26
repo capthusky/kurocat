@@ -38,6 +38,8 @@ interface AppSettings {
   headphoneMode?: 'auto' | 'on' | 'off';
   fpsCap?: number;
   language?: string;
+  mouseHoldSec?: number;
+  mouseTravel?: number;
 }
 
 interface UpdateInfo {
@@ -100,6 +102,10 @@ let settingsPatchSeq = 0;
 const menuEl = document.getElementById('context-menu') as HTMLDivElement;
 const tabBodyEl = document.getElementById('menu-tab-body') as HTMLDivElement | null;
 const breedPillsEl = document.getElementById('breed-pills') as HTMLDivElement;
+const holdSliderEl = document.getElementById('hold-slider') as HTMLInputElement | null;
+const holdValueEl = document.getElementById('hold-value');
+const travelSliderEl = document.getElementById('travel-slider') as HTMLInputElement | null;
+const travelValueEl = document.getElementById('travel-value');
 const scaleSliderEl = document.getElementById('scale-slider') as HTMLInputElement;
 const scaleValueEl = document.getElementById('scale-value') as HTMLButtonElement;
 const tailModeBadgeEl = document.getElementById('tail-mode-badge') as HTMLSpanElement;
@@ -227,6 +233,12 @@ function syncUI(): void {
 
   if (!sliderDragging) {
     updateScaleSliderVisual(settings.scale);
+    const hold = settings.mouseHoldSec ?? 3;
+    const travel = settings.mouseTravel ?? 1.5;
+    if (holdSliderEl) holdSliderEl.value = String(Math.round(hold * 10));
+    if (holdValueEl) holdValueEl.textContent = `${hold.toFixed(1)}s`;
+    if (travelSliderEl) travelSliderEl.value = String(Math.round(travel * 10));
+    if (travelValueEl) travelValueEl.textContent = `${travel.toFixed(1)}x`;
   }
 
   const kbLayout: KeyboardLayoutId = settings.keyboardLayout === '108' ? '108' : '65';
@@ -664,10 +676,10 @@ async function bootstrap(): Promise<void> {
     // Populate all 7 built-in cats for realistic layout verification outside Tauri
     catList = [
       ...DEFAULT_BUILTIN_CATS.slice(0, 2),
-      { ...DEFAULT_BUILTIN_CATS[0], id: 'orange-tabby', name: '大橘猫', emoji: '🍊', accentColor: '#ff9f43' },
-      { ...DEFAULT_BUILTIN_CATS[0], id: 'calico', name: '三花猫', emoji: '🌸', accentColor: '#ff7eb3' },
-      { ...DEFAULT_BUILTIN_CATS[0], id: 'tuxedo', name: '奶牛猫', emoji: '🐄', accentColor: '#d0d7de' },
-      { ...DEFAULT_BUILTIN_CATS[0], id: 'siamese', name: '暹罗猫', emoji: '☕', accentColor: '#c9a679' },
+      { ...DEFAULT_BUILTIN_CATS[0], id: 'orange-tabby', name: 'Orange tabby', emoji: '🍊', accentColor: '#ff9f43' },
+      { ...DEFAULT_BUILTIN_CATS[0], id: 'calico', name: 'Calico', emoji: '🌸', accentColor: '#ff7eb3' },
+      { ...DEFAULT_BUILTIN_CATS[0], id: 'tuxedo', name: 'Tuxedo', emoji: '🐄', accentColor: '#d0d7de' },
+      { ...DEFAULT_BUILTIN_CATS[0], id: 'siamese', name: 'Siamese', emoji: '☕', accentColor: '#c9a679' },
       DEFAULT_BUILTIN_CATS[2],
     ];
   }
@@ -689,6 +701,12 @@ async function bootstrap(): Promise<void> {
     if (e.key === 'Escape') closeMenu();
   });
 
+  holdSliderEl?.addEventListener('change', () => {
+    void applySettingsPatch({ mouseHoldSec: Number(holdSliderEl.value) / 10 });
+  });
+  travelSliderEl?.addEventListener('change', () => {
+    void applySettingsPatch({ mouseTravel: Number(travelSliderEl.value) / 10 });
+  });
   if (scaleSliderEl) {
     scaleSliderEl.addEventListener('pointerdown', () => {
       sliderDragging = true;

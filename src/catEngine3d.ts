@@ -2296,16 +2296,16 @@ export class KuroCatEngine3D {
     style: RenderStyle3D;
   } {
     const mood = this.privacyMode
-      ? '隐私防偷窥'
+      ? 'Privacy'
       : this.sleepAmt > 0.5
-        ? '打瞌睡 Zzz'
+        ? 'Sleepy Zzz'
         : this.isCross
-          ? '生气飞机耳 💢'
+          ? 'Annoyed 💢'
           : this.elapsed < this.curiousUntil
-            ? '好奇大圆瞳 ✨'
+            ? 'Curious ✨'
             : this.petting
-              ? '被摸头呼噜中 💛'
-              : '原版黑猫 3D 态';
+              ? 'Purring 💛'
+              : 'Black cat 3D';
     return {
       mood,
       orbitAz: Math.round(this.orbitAzimuthTarget),
