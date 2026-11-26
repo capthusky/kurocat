@@ -3181,7 +3181,8 @@ pub fn run() {
             start_storage_watcher(handle.clone());
             #[cfg(windows)]
             win_start_single_instance_wake_listener(handle.clone());
-            updater::start_background_update_checker(handle.clone());
+            // desk-buddy: background update check disabled (no outbound traffic)
+            // updater::start_background_update_checker(handle.clone());
 
             let http_handle = handle.clone();
             let agent_handle = handle.clone();
