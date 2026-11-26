@@ -140,7 +140,7 @@ let settings: AppSettings = {
   scale: 1,
   alwaysOnTop: true,
   clickThroughLocked: false,
-  showKeyBubbles: true,
+  showKeyBubbles: false,
   soundEnabled: true,
   autostart: false,
   catBreed: 'black',

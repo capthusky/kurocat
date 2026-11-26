@@ -703,6 +703,8 @@ export class KuroCatEngine {
   private mouseBaseY = 334;
   private mouseOffsetX = 0;
   private mouseOffsetY = 0;
+  public mouseTravelScale = 1.5;
+  public mouseHoldMs = 3000;
   private mouseTargetOffsetX = 0;
   private mouseTargetOffsetY = 0;
   private mouseLeftDown = false;
@@ -1589,8 +1591,8 @@ export class KuroCatEngine {
     if (!this.embedded) {
       this.recordPointerSpeed(nx, ny, now);
     }
-    this.mouseTargetOffsetX = (nx - 0.5) * (this.catBreed === 'dafeiyu' ? 14 : 20);
-    this.mouseTargetOffsetY = (ny - 0.5) * (this.catBreed === 'dafeiyu' ? 11 : 18);
+    this.mouseTargetOffsetX = (nx - 0.5) * (this.catBreed === 'dafeiyu' ? 14 : 20) * this.mouseTravelScale;
+    this.mouseTargetOffsetY = (ny - 0.5) * (this.catBreed === 'dafeiyu' ? 11 : 18) * this.mouseTravelScale;
     this.lastMouseMoveAt = now;
 
     this.leftPaw.mode = 'mouse';
@@ -2425,7 +2427,7 @@ export class KuroCatEngine {
         this.mouseLeftDown ||
         this.mouseRightDown ||
         this.mouseMiddleDown ||
-        now - this.lastMouseMoveAt < 2200;
+        now - this.lastMouseMoveAt < this.mouseHoldMs;
       if (!stillHolding) {
         paw.mode = heldKey ? 'poke' : 'idle';
       }
