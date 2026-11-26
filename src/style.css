@@ -1083,3 +1083,6 @@ html.win7-ulw-mode .floating-side-menu {
   color: #c8f538;
   font-weight: 600;
 }
+
+/* desk-buddy: simplified menu */
+#headphone-row, #collar-row, [data-action="toggle-obs"], [data-action="copy-obs"], [data-action="toggle-obs-hide"], #btn-copy-hooks, #update-hint, #btn-update { display: none !important; }
