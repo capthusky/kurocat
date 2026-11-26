@@ -348,6 +348,7 @@ function syncEngine3DState(): void {
   engine3d.setPrivacyMode(privacyActive);
   engine3d.setFpsCap(settings.fpsCap === 30 ? 30 : 0);
   engine3d.mouseHoldSec = settings.mouseHoldSec ?? 3;
+  engine3d.keyRestSec = settings.mouseHoldSec ?? 3;
   engine3d.resize();
 }
 
@@ -580,6 +581,7 @@ function syncMenuUI(): void {
   engine.setTailKeyConfig(tailMode, tailIds);
   engine.setFpsCap(fpsCapNum);
   engine.mouseHoldMs = (settings.mouseHoldSec ?? 3) * 1000;
+  engine.keyRestMs = (settings.mouseHoldSec ?? 3) * 1000;
   engine.mouseTravelScale = settings.mouseTravel ?? 1.5;
   engine3d?.setFpsCap(fpsCapNum);
   if (!sliderDragging) {
