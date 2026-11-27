@@ -3400,7 +3400,7 @@ export class KuroCatEngine {
         this.mouseLeftDown ||
         this.mouseRightDown ||
         this.mouseMiddleDown ||
-        now - this.lastMouseMoveAt < 2200;
+        now - this.lastMouseMoveAt < 3000;
       if (!stillHolding) {
         paw.mode = heldKey ? 'poke' : 'idle';
       }
@@ -3422,14 +3422,14 @@ export class KuroCatEngine {
         if (paw.pokeTime > 0.13) {
           if (paw.side === 'left' && (this.mouseLeftDown || this.mouseRightDown || now - this.lastMouseMoveAt < 450)) {
             paw.mode = 'mouse';
-          } else if (now - this.lastAnyKeyAt < 650 || this.heldKeys.size > 0) {
+          } else if (now - this.lastAnyKeyAt < 3000 || this.heldKeys.size > 0) {
             paw.mode = 'curled';
           } else {
             paw.mode = 'idle';
           }
         }
       } else if (paw.mode === 'curled') {
-        if (now - this.lastAnyKeyAt > 680 && this.heldKeys.size === 0) {
+        if (now - this.lastAnyKeyAt > 3000 && this.heldKeys.size === 0) {
           paw.mode = 'idle';
         }
       }

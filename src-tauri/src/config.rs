@@ -8,7 +8,7 @@ fn default_cat_breed() -> String {
 }
 
 fn default_mcp_enabled() -> bool {
-    true
+    false
 }
 
 fn default_privacy_password_guard() -> bool {
@@ -293,7 +293,7 @@ pub fn app_data_dir() -> PathBuf {
         let base = std::env::var("APPDATA")
             .map(PathBuf::from)
             .unwrap_or_else(|_| PathBuf::from("."));
-        base.join("kuro-cat-pet")
+        base.join("desk-buddy")
     }
     #[cfg(target_os = "macos")]
     {
@@ -302,14 +302,14 @@ pub fn app_data_dir() -> PathBuf {
             .unwrap_or_else(|_| PathBuf::from("."));
         home.join("Library")
             .join("Application Support")
-            .join("kuro-cat-pet")
+            .join("desk-buddy")
     }
     #[cfg(all(not(windows), not(target_os = "macos")))]
     {
         let home = std::env::var("HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|_| PathBuf::from("."));
-        home.join(".config").join("kuro-cat-pet")
+        home.join(".config").join("desk-buddy")
     }
 }
 
@@ -374,7 +374,7 @@ pub fn set_windows_autostart(enabled: bool) -> Result<(), String> {
     }
 
     let subkey = to_wide("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
-    let value_name = to_wide("KuroCat");
+    let value_name = to_wide("DeskBuddy");
     let legacy_value_name = to_wide("KuroCatPet");
 
     unsafe {

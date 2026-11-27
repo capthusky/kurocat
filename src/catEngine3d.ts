@@ -3243,7 +3243,7 @@ export class KuroCatEngine3D {
     return (
       !this.privacyMode &&
       !this.asleep &&
-      (this.leftMouseDown || this.rightMouseDown || this.elapsed - this.lastMouse < 1.35)
+      (this.leftMouseDown || this.rightMouseDown || this.elapsed - this.lastMouse < 3)
     );
   }
 
@@ -4155,7 +4155,7 @@ export class KuroCatEngine3D {
     const updatePaw = (paw: PawTrack3D, isLeft: boolean) => {
       const activeForMouse = isLeft && mousing && scruff < 0.12 && peek < 0.25;
       const activeForKey =
-        Boolean(paw.keyId && (paw.down || t - paw.t0 < 0.52)) &&
+        Boolean(paw.keyId && (paw.down || t - paw.t0 < 3)) &&
         !this.asleep &&
         !this.privacyMode &&
         scruff < 0.12 &&

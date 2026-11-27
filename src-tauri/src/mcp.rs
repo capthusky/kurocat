@@ -454,6 +454,11 @@ pub fn parse_hook_payload(
 }
 
 fn post_loopback_json(port: u16, path: &str, payload: &Value) -> bool {
+    // desk-buddy: offline build, no loopback connections
+    if true {
+        let _ = (port, path, payload);
+        return false;
+    }
     let actual_port = if port == 0 { 27420 } else { port };
     let addr = SocketAddr::from(([127, 0, 0, 1], actual_port));
     let Ok(mut stream) = TcpStream::connect_timeout(&addr, Duration::from_millis(200)) else {
@@ -1246,6 +1251,9 @@ pub fn start_http_mcp_server<F, G>(
     let on_agent_event = Arc::new(on_agent_event);
     std::thread::spawn(move || {
         let addr = format!("127.0.0.1:{}", port);
+        if true {
+            return; // desk-buddy: offline build, MCP HTTP server never binds
+        }
         let Ok(listener) = TcpListener::bind(&addr) else {
             return;
         };
