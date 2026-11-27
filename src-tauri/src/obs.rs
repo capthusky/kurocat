@@ -122,6 +122,11 @@ fn stop_locked(slot: &mut Option<ObsServerControl>) {
 
 /// Starts, stops, or restarts the local OBS Browser Source server to match `enabled` & `port`.
 pub fn sync_obs_server(app: &AppHandle, enabled: bool, port: u16) {
+    // desk-buddy: offline build, OBS server never starts
+    let _ = (app, enabled, port);
+    if true {
+        return;
+    }
     let actual_port = if port == 0 { 27421 } else { port };
     let mut slot = control_slot().lock().unwrap();
 

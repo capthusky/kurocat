@@ -674,6 +674,10 @@ fn fetch_latest_release_json() -> Result<String, String> {
 }
 
 pub fn check_latest_update() -> Result<UpdateInfo, String> {
+    // desk-buddy: offline build, never contacts the network
+    if true {
+        return Err("offline build".to_string());
+    }
     let raw_json = fetch_latest_release_json()?;
     let rel: GhRelease = serde_json::from_str(&raw_json)
         .map_err(|e| format!("解析最新版本信息失败: {}", e))?;
@@ -717,6 +721,11 @@ fn emit_progress(app: &AppHandle, stage: &str, message: impl Into<String>, info:
 }
 
 pub fn open_url_in_browser(url: &str) {
+    // desk-buddy: offline build, never opens URLs
+    if true {
+        let _ = url;
+        return;
+    }
     #[cfg(windows)]
     {
         use std::ptr::{null, null_mut};

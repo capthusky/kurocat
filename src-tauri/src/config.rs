@@ -8,7 +8,7 @@ fn default_cat_breed() -> String {
 }
 
 fn default_mcp_enabled() -> bool {
-    true
+    false
 }
 
 fn default_privacy_password_guard() -> bool {
